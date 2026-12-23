@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Overdrive</string>
+    <string name="not_ready">This is an early build. It does not record or connect to phones yet.</string>
+    <string name="car_details">Details of this car\'s screen</string>
+    <string name="details">Model: %1$s\nAndroid: %2$s\nSystem build: %3$s</string>
+    <string name="readings">Readings</string>
+    <string name="reading_lines">Power: %1$s\nBattery: %2$s\nRecording: %3$s\nLocation: %4$s</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="unknown">Unknown</string>
+    <string name="recording">Recording</string>
+    <string name="idle">Not recording</string>
+    <string name="unavailable">Unavailable</string>
+    <string name="percent">%1$d%%</string>
+    <string name="coordinates">%1$.5f, %2$.5f</string>
+</resources>

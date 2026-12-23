@@ -1,0 +1,15 @@
+{
+  "observedAt": "2026-12-24T01:30:00Z",
+  "power": "off",
+  "batteryPercent": 72,
+  "rangeKm": 341,
+  "charging": false,
+  "auxBatteryVolts": 12.8,
+  "recording": "idle",
+  "location": {
+    "latitude": -33.8568,
+    "longitude": 151.2153,
+    "accuracyMeters": 6,
+    "observedAt": "2026-12-24T01:28:40Z"
+  }
+}

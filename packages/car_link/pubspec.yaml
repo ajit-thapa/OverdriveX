@@ -1,0 +1,14 @@
+name: car_link
+description: Messages, pairing links and the client that phones use to talk to the car.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  crypto: ^3.0.6
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6

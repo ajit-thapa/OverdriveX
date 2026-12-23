@@ -1,0 +1,105 @@
+openapi: 3.1.0
+info:
+  title: Overdrive car link
+  version: "1"
+  description: What the car serves to paired phones. See README.md for the rules.
+paths:
+  /v1/info:
+    get:
+      summary: Identify the car before pairing
+      security: []
+      responses:
+        "200":
+          description: Basic details that need no pairing
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Info" }
+  /v1/pair:
+    post:
+      summary: Swap a pairing code for a token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PairRequest" }
+      responses:
+        "200":
+          description: Paired
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PairResponse" }
+        "400": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "429": { $ref: "#/components/responses/Error" }
+  /v1/status:
+    get:
+      summary: Latest status and location
+      responses:
+        "200":
+          description: Latest readings
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Status" }
+        "401": { $ref: "#/components/responses/Error" }
+security:
+  - token: []
+components:
+  securitySchemes:
+    token: { type: http, scheme: bearer }
+  responses:
+    Error:
+      description: The request was refused
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+  schemas:
+    Info:
+      type: object
+      required: [contractVersion, carName, simulated]
+      properties:
+        contractVersion: { type: integer, const: 1 }
+        carName: { type: string }
+        simulated: { type: boolean }
+    PairRequest:
+      type: object
+      required: [code, deviceName]
+      properties:
+        code: { type: string, pattern: "^[A-Z2-9]{8}$" }
+        deviceName: { type: string, minLength: 1, maxLength: 64 }
+    PairResponse:
+      type: object
+      required: [token, carName]
+      properties:
+        token: { type: string }
+        carName: { type: string }
+    Status:
+      type: object
+      required: [observedAt, power, batteryPercent, rangeKm, charging, auxBatteryVolts, recording, location]
+      properties:
+        observedAt: { type: string, format: date-time }
+        power: { type: string, enum: ["on", "off", unknown] }
+        batteryPercent: { type: [integer, "null"], minimum: 0, maximum: 100 }
+        rangeKm: { type: [integer, "null"], minimum: 0 }
+        charging: { type: [boolean, "null"] }
+        auxBatteryVolts: { type: [number, "null"] }
+        recording: { type: string, enum: [recording, idle, unavailable] }
+        location:
+          oneOf:
+            - $ref: "#/components/schemas/Location"
+            - type: "null"
+    Location:
+      type: object
+      required: [latitude, longitude, accuracyMeters, observedAt]
+      properties:
+        latitude: { type: number, minimum: -90, maximum: 90 }
+        longitude: { type: number, minimum: -180, maximum: 180 }
+        accuracyMeters: { type: [number, "null"], minimum: 0 }
+        observedAt: { type: string, format: date-time }
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          enum: [bad_request, pairing_code_invalid, pairing_locked, not_paired, not_found]
