@@ -1,0 +1,10 @@
+{
+  "observedAt": "2026-12-24T01:30:00Z",
+  "power": "unknown",
+  "batteryPercent": null,
+  "rangeKm": null,
+  "charging": null,
+  "auxBatteryVolts": null,
+  "recording": "unavailable",
+  "location": null
+}
